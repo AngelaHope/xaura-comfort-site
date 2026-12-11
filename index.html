@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xaura Cycle</title>
+<meta name="description" content="Xaura Cycle: a period and heavy-flow tracker by Xaura Comfort. Log your flow, see predictions, check heavy-bleeding signs and plan your pads.">
+<meta name="theme-color" content="#C8102E">
+<link rel="manifest" href="/cycle/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xaura Cycle">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red2:#a30d26;--wine:#1d070c;--blush:#fdecee;--line:#f0d4d9;--mute:#7d6166;--bg:#fff;--ink:#1d070c;--card:#fff;--soft:#f8f0f2}
+@media(prefers-color-scheme:dark){:root{--bg:#140508;--ink:#fbeef0;--card:#22090f;--soft:#2b0d14;--line:#3d1820;--mute:#c9a9af;--blush:#2f0e16}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:#2a0910;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1}
+button{font:inherit;color:inherit}
+.shell{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 80px #0007}
+@media(min-width:560px){body{background:radial-gradient(90% 70% at 50% 0%,#5a0c1d,#140508)}.shell{margin:24px auto;min-height:calc(100% - 48px);border-radius:32px;overflow:hidden}}
+.top{padding:calc(14px + env(safe-area-inset-top)) 20px 10px;display:flex;align-items:center;gap:12px}
+.brand{font:700 20px Fraunces,serif;margin-right:auto}.brand span{color:var(--red)}
+.top a{font-size:13px;font-weight:700;color:var(--mute);text-decoration:none;padding:10px 0}
+main{flex:1;padding:4px 20px 110px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+@media(min-width:560px){.tabs{bottom:24px;border-radius:0 0 32px 32px}}
+.tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute);padding:6px 0;min-height:44px;justify-content:center}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--red)}
+.tabs .plus{position:relative;top:-18px}
+.tabs .plus span{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px #c8102e66}
+.tabs button:focus-visible{outline:3px solid #ff9db0;border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
+.ring{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto 0}
+.ring svg{width:100%;height:100%}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:40px}
+.ring .big{font:700 clamp(40px,12vw,54px) Fraunces,serif;line-height:1;color:var(--red)}
+.ring .sm{font-size:14px;color:var(--mute);font-weight:600}
+.status{text-align:center;margin:6px 0 2px}.status h2{font-size:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lbl{font-size:13px;font-weight:800;color:var(--mute);margin:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--blush);border-radius:18px;padding:14px}.kpi b{display:block;font:700 26px Fraunces,serif;color:var(--red);white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.alert{background:#ffe3e8;color:#7a0819;border-radius:18px;padding:14px 16px;margin:14px 0;font-size:15px}
+.ok{background:#e6f5ec;color:#0c4a2a;border-radius:18px;padding:14px 16px;margin:14px 0;font-size:15px}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:15px;text-align:center}
+.btn.line{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.btn.wide{width:100%}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff9db0;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input,textarea,select{font:16px Manrope,sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.step{display:flex;align-items:center;gap:12px}.step button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer}.step b{font:700 30px Fraunces,serif;min-width:48px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:11px;font-weight:800;text-align:center;color:var(--mute)}
+.d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft);border:2px solid transparent;cursor:pointer;padding:0}
+.d.l1{background:#ffd3da;color:#1d070c}.d.l2{background:#ff8fa3;color:#1d070c}.d.l3{background:#e01a3a;color:#fff}.d.l4{background:#7a0819;color:#fff}
+.d.pr{border-color:#e01a3a;border-style:dashed}.d.td{box-shadow:0 0 0 2px var(--ink)}.d.x{visibility:hidden}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:10px}
+.bars div{flex:1;background:var(--red);border-radius:8px 8px 4px 4px;position:relative;min-height:4px}
+.bars div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:var(--ink)}
+.bars-x{display:flex;gap:6px;font-size:11px;color:var(--mute);margin-top:6px}.bars-x span{flex:1;text-align:center}
+.menu a,.menu button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);font-weight:700;width:100%;box-sizing:border-box}
+.menu small{color:var(--mute);font-weight:600}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}.q p{margin:0 0 8px;font-weight:700}
+.sheet h1{font-size:28px;margin:8px 0}.sub{color:var(--mute);margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--wine);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.hero-on{background:linear-gradient(160deg,#C8102E,#7a0819);color:#fff;margin:-4px -20px 0;padding:28px 24px 30px;border-radius:0 0 32px 32px}
+.hero-on p{color:#ffd3da}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">Xaura <span>Cycle</span></div><a href="/">Xaura Comfort ›</a></header>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabs" aria-label="App">
+    <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>Today</button>
+    <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendar</button>
+    <button data-v="log" class="plus" aria-label="Log a day"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button data-v="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Insights</button>
+    <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>More</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+{
+const KEY='xaura-cycle-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const fmt=(s,o={day:'numeric',month:'short'})=>parse(s).toLocaleDateString('en-ZA',o);
+const today=()=>iso(new Date());
+const dd=n=>n+(n===1?' day':' days');
+const FLOW=['None','Light','Medium','Heavy','Very heavy'];
+const SYM=['Cramps','Tired','Dizzy','Headache','Back pain','Low mood','Bloating'];
+
+let S={setup:false,name:'',cycle:28,len:5,lastStart:'',log:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+
+function periods(){
+  const days=Object.keys(S.log).filter(d=>S.log[d].flow>0).sort(),out=[];
+  days.forEach(d=>{const l=out[out.length-1];if(l&&diff(l.end,d)<=2){l.end=d;l.days.push(d)}else out.push({start:d,end:d,days:[d]})});
+  return out;
+}
+function model(){
+  const p=periods(),cyc=[];for(let i=1;i<p.length;i++){const c=diff(p[i-1].start,p[i].start);if(c>=18&&c<=45)cyc.push(c)}
+  const cycle=cyc.length?Math.round(cyc.reduce((a,b)=>a+b)/cyc.length):S.cycle;
+  const lens=p.map(x=>diff(x.start,x.end)+1);const len=lens.length?Math.round(lens.reduce((a,b)=>a+b)/lens.length):S.len;
+  let start=p.length?p[p.length-1].start:S.lastStart;
+  if(S.lastStart&&(!start||S.lastStart>start))start=S.lastStart;
+  let next=start?iso(add(parse(start),cycle)):null;
+  while(next&&diff(next,today())>cycle&&!p.length){start=next;next=iso(add(parse(start),cycle))}
+  const day=start?diff(start,today())+1:null;
+  const heavy=Object.values(S.log).filter(v=>v.flow>=3).map(v=>+v.pads||0).filter(Boolean);
+  const padsHeavy=heavy.length?Math.round(heavy.reduce((a,b)=>a+b)/heavy.length):0;
+  return{p,cyc,cycle,len,start,next,day,padsHeavy};
+}
+function flags(){
+  const m=model(),f=[];const last=m.p[m.p.length-1];if(!last)return f;
+  const v=last.days.map(d=>S.log[d]);
+  if(diff(last.start,last.end)+1>7)f.push('Your last period lasted more than 7 days.');
+  if(v.some(x=>(+x.pads||0)>=8))f.push('You used 8 or more pads in a day (changing every 1 to 2 hours).');
+  if(v.some(x=>x.clots))f.push('You passed clots bigger than about 2.5 cm.');
+  if(v.some(x=>x.through||x.night))f.push('You bled through to clothes or bedding.');
+  if(v.some(x=>(x.sym||[]).includes('Dizzy')))f.push('You felt dizzy, which can be a sign of anaemia.');
+  return f;
+}
+
+let view='home',editDay=today(),month=new Date();month.setDate(1);
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='log')editDay=today();go(b.dataset.v)}));
+function go(v){view=v;tabs.forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));if(document.querySelector('.tabs button[aria-current]'))document.querySelector('.tabs button[aria-current]').setAttribute('aria-current','page');render();window.scrollTo(0,0)}
+
+function ring(m){
+  const C=2*Math.PI*120,cyc=m.cycle,day=m.day&&m.day>0?((m.day-1)%cyc)+1:0;
+  const perFrac=Math.min(m.len/cyc,1),pos=day/cyc;
+  return `<svg viewBox="0 0 300 300" aria-hidden="true">
+  <circle cx="150" cy="150" r="120" fill="none" stroke="var(--soft)" stroke-width="22"/>
+  <circle cx="150" cy="150" r="120" fill="none" stroke="#ffb3c0" stroke-width="22" stroke-dasharray="${C*perFrac} ${C}" transform="rotate(-90 150 150)" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="120" fill="none" stroke="var(--red)" stroke-width="22" stroke-dasharray="${C*Math.min(pos,1)} ${C}" transform="rotate(-90 150 150)" stroke-linecap="round" opacity="${day?1:0}"/>
+  ${day?`<circle cx="${150+120*Math.sin(2*Math.PI*pos)}" cy="${150-120*Math.cos(2*Math.PI*pos)}" r="15" fill="#fff" stroke="var(--red)" stroke-width="5"/>`:''}
+  </svg>`;
+}
+
+function render(){
+  const M=$('#main');
+  if(!S.setup){M.innerHTML=onboard();wireOnboard();return}
+  const m=model(),t=today();let h='';
+  if(view==='home'){
+    const tl=S.log[t];const inP=tl&&tl.flow>0;const until=m.next?diff(t,m.next):null;
+    const pDay=inP&&m.start?diff(m.start,t)+1:null;
+    const title=inP?`Period day ${pDay}`:until===null?'Welcome':until>1?`${until} days to go`:until===1?'Period likely tomorrow':until===0?'Period likely today':`${-until} day${until===-1?'':'s'} late`;
+    h+=`<p class="sub" style="text-align:center;margin-top:4px">${S.name?'Hi '+esc(S.name)+'. ':''}${new Date().toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'})}</p>
+    <div class="ring">${ring(m)}<div class="mid"><div class="sm">${m.day?'Cycle day':''}</div><div class="big">${m.day?((m.day-1)%m.cycle)+1:'–'}</div><div class="sm">${m.next?'Next period ~'+fmt(m.next):'Log a period to start'}</div></div></div>
+    <div class="status"><h2>${title}</h2></div>
+    <div class="lbl">How is your flow today?</div>
+    <div class="chips" id="quick">${FLOW.map((f,i)=>`<button class="chip" data-f="${i}" aria-pressed="${(tl?tl.flow:-1)===i}">${f}</button>`).join('')}</div>
+    <div class="row"><button class="btn line" data-go="log">Add pads, pain and more</button></div>`;
+    const f=flags();
+    h+=f.length?`<div class="alert"><strong>Worth talking to a nurse or doctor.</strong><ul>${f.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:'';
+    h+=`<div class="card"><h3 style="font-size:19px">${inP?'Heavy-day tip':'Before your period'}</h3><p style="margin:8px 0 0">${inP?'Change your pad before it is full, sleep on your back or side with a towel underneath on your heaviest night, and drink plenty of water. Eat iron-rich food like beans, beef or morogo with an orange.':'Pack spare pads in your bag a day or two early, and check you have enough for your heaviest days with the pad planner.'}</p></div>`;
+  }
+  if(view==='log'){
+    const v=S.log[editDay]||{flow:0,pads:0,through:false,night:false,clots:false,pain:0,sym:[],note:''};
+    h+=`<div class="sheet"><h1>${editDay===t?'Today':fmt(editDay,{weekday:'long',day:'numeric',month:'long'})}</h1>
+    <label class="lbl" for="ld" style="display:block">Date</label><input type="date" id="ld" value="${editDay}" max="${t}">
+    <div class="lbl">Flow</div><div class="chips" id="lf">${FLOW.map((f,i)=>`<button class="chip" data-f="${i}" aria-pressed="${v.flow===i}">${f}</button>`).join('')}</div>
+    <div class="lbl">Pads used</div><div class="step"><button data-s="-1" aria-label="One less">−</button><b id="pc">${+v.pads||0}</b><button data-s="1" aria-label="One more">+</button></div>
+    <div class="lbl">What happened?</div><div class="chips" id="lx">
+      <button class="chip" data-k="through" aria-pressed="${!!v.through}">Bled through clothes</button>
+      <button class="chip" data-k="night" aria-pressed="${!!v.night}">Leaked at night</button>
+      <button class="chip" data-k="clots" aria-pressed="${!!v.clots}">Clots over 2.5 cm</button></div>
+    <div class="lbl">How do you feel?</div><div class="chips" id="ls">${SYM.map(s=>`<button class="chip" data-y="${s}" aria-pressed="${(v.sym||[]).includes(s)}">${s}</button>`).join('')}</div>
+    <div class="lbl"><label for="lp">Pain: <span id="pv">${v.pain||0}</span> out of 10</label></div><input type="range" id="lp" min="0" max="10" value="${v.pain||0}" style="padding:0">
+    <div class="lbl"><label for="ln">Notes</label></div><textarea id="ln" rows="2" maxlength="300">${esc(v.note)}</textarea>
+    <div class="row"><button class="btn wide" id="sv">Save</button>${S.log[editDay]?'<button class="btn line wide" id="dl">Delete this day</button>':''}</div></div>`;
+  }
+  if(view==='cal'){
+    const y=month.getFullYear(),mo=month.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
+    const pred=new Set();if(m.next)for(let k=0;k<3;k++){const s=add(parse(m.next),k*m.cycle);for(let i=0;i<m.len;i++)pred.add(iso(add(s,i)))}
+    let c='';for(let i=0;i<first;i++)c+='<div class="d x"></div>';
+    for(let d=1;d<=n;d++){const k=y+'-'+p2(mo+1)+'-'+p2(d),v=S.log[k],fl=v&&v.flow;c+=`<button class="d ${fl?'l'+fl:''} ${!fl&&pred.has(k)?'pr':''} ${k===t?'td':''}" data-day="${k}" aria-label="${fmt(k)}${fl?', '+FLOW[fl]:''}${!fl&&pred.has(k)?', predicted period':''}">${d}</button>`}
+    h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px"><button class="chip" id="pm" aria-label="Previous month">‹</button><h2 style="font-size:22px">${month.toLocaleDateString('en-ZA',{month:'long',year:'numeric'})}</h2><button class="chip" id="nm" aria-label="Next month">›</button></div>
+    <div class="cal">${['M','T','W','T','F','S','S'].map(x=>'<div class="h">'+x+'</div>').join('')}${c}</div>
+    <div class="legend"><span><i style="background:#ffd3da"></i>Light</span><span><i style="background:#ff8fa3"></i>Medium</span><span><i style="background:#e01a3a"></i>Heavy</span><span><i style="background:#7a0819"></i>Very heavy</span><span><i style="border:2px dashed #e01a3a"></i>Predicted</span></div>
+    <p class="note">Tap any past day to log it. Predictions are estimates from your own history.</p>`;
+  }
+  if(view==='insights'){
+    const last=m.p[m.p.length-1];const lp=last?last.days.map(d=>+S.log[d].pads||0):[];const mx=Math.max(1,...lp);
+    h+=`<h2 style="font-size:26px;margin:6px 0 14px">Insights</h2><div class="kpis">
+    <div class="kpi"><b>${dd(m.cycle)}</b><span>Average cycle${m.cyc.length?'':' (from your setup)'}</span></div>
+    <div class="kpi"><b>${dd(m.len)}</b><span>Average period</span></div>
+    <div class="kpi"><b>${m.padsHeavy||'–'}</b><span>Pads on a heavy day</span></div>
+    <div class="kpi"><b>${m.p.length}</b><span>Periods logged</span></div></div>
+    <div class="card"><h3 style="font-size:18px">Pads per day, last period</h3>${lp.length?`<div class="bars" style="margin-top:28px">${lp.map(x=>`<div style="height:${x/mx*100}%"><span>${x}</span></div>`).join('')}</div><div class="bars-x">${lp.map((_,i)=>'<span>D'+(i+1)+'</span>').join('')}</div>`:'<p class="sub" style="margin-top:8px">Log a period with pad counts to see this chart.</p>'}</div>
+    <div class="card"><h3 style="font-size:18px">Cycle lengths</h3>${m.cyc.length?`<div class="chips" style="margin-top:10px">${m.cyc.map(c=>`<span class="chip" style="cursor:default">${c} days</span>`).join('')}</div>`:'<p class="sub" style="margin-top:8px">Log two periods to see your cycle lengths.</p>'}</div>`;
+    const f=flags();h+=f.length?`<div class="alert"><strong>Signs to mention to a nurse or doctor</strong><ul>${f.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:'<div class="ok">Nothing in your recent log matches the common signs of very heavy bleeding.</div>';
+    h+=`<button class="btn wide" id="cp">Copy a summary for my doctor</button>`;
+  }
+  if(view==='more'){
+    h+=`<h2 style="font-size:26px;margin:6px 0 8px">More</h2><div class="menu">
+    <button data-go="check">Heavy-flow check <small>7 questions ›</small></button>
+    <button data-go="plan">Pad planner <small>How many to buy ›</small></button>
+    <a href="/#health">Health guides <small>PCOS, fibroids, anaemia ›</small></a>
+    <a href="/#range">Shop Xaura pads <small>Pre-order ›</small></a>
+    <button data-go="settings">Settings and privacy <small>›</small></button>
+    <button data-go="install">Add to home screen <small>›</small></button></div>`;
+  }
+  if(view==='check'){
+    const qs=['Do you change your pad every 1 to 2 hours on your heaviest days?','Do you use two pads at once, or a pad and something else?','Do you pass clots bigger than about 2.5 cm (a R5 coin)?','Do you bleed through to your clothes or bedding?','Does your period last more than 7 days?','Do you feel tired, dizzy or short of breath during or after your period?','Do you miss class, work or plans because of your period?'];
+    h+=`<h2 style="font-size:26px;margin:6px 0 6px">Heavy-flow check</h2><p class="sub">Based on NHS guidance on heavy periods. Your answers stay on this screen.</p>
+    <div id="qs">${qs.map((q,i)=>`<div class="q"><p>${q}</p><div class="chips"><button class="chip" data-a="1">Yes</button><button class="chip" data-a="0">No</button></div></div>`).join('')}</div><div id="qr"></div>`;
+  }
+  if(view==='plan'){
+    h+=`<h2 style="font-size:26px;margin:6px 0 6px">Pad planner</h2><p class="sub">Work out how many pads you need for one period.</p>
+    ${[['ph','Heavy days',Math.min(3,m.len)],['pp','Pads on a heavy day',m.padsHeavy||6],['pl','Lighter days',Math.max(0,m.len-3)],['pq','Pads on a lighter day',3]].map(([id,l,v])=>`<div class="lbl">${l}</div><div class="step"><button data-p="${id}" data-s="-1" aria-label="Less">−</button><b id="${id}">${v}</b><button data-p="${id}" data-s="1" aria-label="More">+</button></div>`).join('')}
+    <div class="kpis" id="po" style="margin-top:18px"></div><p class="note">A Xaura disposable pack has 12 pads. Cloth pads are washed and reused, so you need fewer.</p>`;
+  }
+  if(view==='settings'){
+    h+=`<h2 style="font-size:26px;margin:6px 0 6px">Settings and privacy</h2>
+    <p class="sub">Your data is saved only in this browser on this device. Xaura Comfort never sees it. Clearing your browser data, or changing phones, removes it.</p>
+    <div class="lbl"><label for="sn">Your name (optional)</label></div><input id="sn" value="${esc(S.name)}" maxlength="30">
+    <div class="lbl"><label for="sc">Usual cycle length (days)</label></div><input id="sc" type="number" min="18" max="45" value="${S.cycle}">
+    <div class="lbl"><label for="sl">Usual period length (days)</label></div><input id="sl" type="number" min="1" max="14" value="${S.len}">
+    <div class="row"><button class="btn wide" id="ss">Save settings</button><button class="btn line wide" id="del">Delete all my data</button></div><div id="cf"></div>`;
+  }
+  if(view==='install'){
+    h+=`<h2 style="font-size:26px;margin:6px 0 10px">Add Xaura Cycle to your home screen</h2>
+    <div class="card"><h3 style="font-size:18px">iPhone (Safari)</h3><p style="margin:6px 0 0">Tap the Share button, then <strong>Add to Home Screen</strong>.</p></div>
+    <div class="card"><h3 style="font-size:18px">Android (Chrome)</h3><p style="margin:6px 0 0">Tap the menu (three dots), then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p></div>
+    <p class="note">It opens full-screen like an app and works without data once installed.</p>`;
+  }
+  M.innerHTML=h;wire();
+}
+
+function onboard(){
+  return `<div class="hero-on"><h1 style="font-size:34px">Know your flow.</h1><p>Xaura Cycle helps you track heavy periods, predict the next one, plan your pads and spot when it's time to see a nurse or doctor.</p></div>
+  <div class="lbl"><label for="on">Your name (optional)</label></div><input id="on" maxlength="30" autocomplete="given-name">
+  <div class="lbl"><label for="os">When did your last period start?</label></div><input id="os" type="date" max="${today()}">
+  <div class="lbl"><label for="oc">Usual cycle length (days, from one period to the next)</label></div><input id="oc" type="number" min="18" max="45" value="28">
+  <div class="lbl"><label for="ol">Usual period length (days)</label></div><input id="ol" type="number" min="1" max="14" value="5">
+  <div class="row"><button class="btn wide" id="ob">Start tracking</button></div>
+  <p class="note">Not sure? Leave the defaults; Xaura Cycle learns from what you log. Your data stays on this device. This app is for tracking and learning, not diagnosis.</p>`;
+}
+function wireOnboard(){
+  $('#ob').addEventListener('click',()=>{
+    S.name=$('#on').value.trim().slice(0,30);S.lastStart=$('#os').value||'';
+    S.cycle=Math.min(45,Math.max(18,+$('#oc').value||28));S.len=Math.min(14,Math.max(1,+$('#ol').value||5));
+    S.setup=true;save();render();toast('You\'re all set');
+  });
+}
+function wire(){
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='log')editDay=today();go(b.dataset.go)}));
+  const q=$('#quick');if(q)q.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const t=today();const v=S.log[t]||{pads:0,sym:[],note:'',pain:0};v.flow=+b.dataset.f;S.log[t]=v;if(!v.flow&&!(+v.pads)&&!(v.sym||[]).length&&!v.note)delete S.log[t];save();render();toast('Saved for today')});
+  const lf=$('#lf');if(lf){
+    const grp=id=>$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(id==='#lf')$(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+    ['#lf','#lx','#ls'].forEach(grp);
+    document.querySelectorAll('.step [data-s]').forEach(b=>b.addEventListener('click',()=>{const el=$('#pc');el.textContent=Math.max(0,Math.min(30,+el.textContent+ +b.dataset.s))}));
+    $('#lp').addEventListener('input',e=>$('#pv').textContent=e.target.value);
+    $('#ld').addEventListener('change',e=>{if(e.target.value&&e.target.value<=today()){editDay=e.target.value;render()}});
+    $('#sv').addEventListener('click',()=>{const f=$('#lf [aria-pressed=true]');const x={};$('#lx').querySelectorAll('.chip').forEach(c=>x[c.dataset.k]=c.getAttribute('aria-pressed')==='true');
+      S.log[editDay]={flow:f?+f.dataset.f:0,pads:+$('#pc').textContent,...x,sym:[...$('#ls').querySelectorAll('[aria-pressed=true]')].map(c=>c.dataset.y),pain:+$('#lp').value,note:$('#ln').value.slice(0,300)};save();toast('Saved '+fmt(editDay));go('home')});
+    const dl=$('#dl');if(dl)dl.addEventListener('click',()=>{delete S.log[editDay];save();toast('Deleted');go('cal')});
+  }
+  document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.day>today()){toast('You can only log past days');return}editDay=b.dataset.day;go('log')}));
+  const pm=$('#pm');if(pm){pm.addEventListener('click',()=>{month.setMonth(month.getMonth()-1);render()});$('#nm').addEventListener('click',()=>{month.setMonth(month.getMonth()+1);render()})}
+  const cp=$('#cp');if(cp)cp.addEventListener('click',()=>{const m=model(),f=flags(),last=m.p[m.p.length-1];
+    const txt=['Xaura Cycle summary','Average cycle: '+m.cycle+' days','Average period: '+m.len+' days','Pads on a heavy day: '+(m.padsHeavy||'not logged'),'Last period: '+(last?fmt(last.start)+' to '+fmt(last.end):'not logged'),...(f.length?['Signs noted:',...f.map(x=>'- '+x)]:['No common signs of very heavy bleeding logged.'])].join('\n');
+    navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it in a note for your appointment.'),()=>toast('Copy not allowed here'))});
+  const qs=$('#qs');if(qs)qs.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;b.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const a=[...qs.querySelectorAll('.q')].map(g=>{const p=g.querySelector('[aria-pressed=true]');return p?+p.dataset.a:null});
+    if(a.some(x=>x===null))return;const y=a.filter(Boolean).length;
+    $('#qr').innerHTML=y?`<div class="alert"><strong>You answered yes to ${y} of 7.</strong> These are common signs of heavy menstrual bleeding. It's worth seeing a nurse or doctor, who can check for causes like fibroids, PCOS or anaemia. Keep logging so you have a record to show them.</div>`:'<div class="ok">Your answers don\'t match the common signs of heavy bleeding. If something still worries you, talk to a nurse or doctor.</div>'});
+  const po=$('#po');if(po){const calc=()=>{const g=id=>+$('#'+id).textContent;const tot=g('ph')*g('pp')+g('pl')*g('pq');po.innerHTML=`<div class="kpi"><b>${tot}</b><span>Pads for one period</span></div><div class="kpi"><b>${Math.ceil(tot/12)}</b><span>Xaura 12-packs</span></div>`};
+    document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const el=$('#'+b.dataset.p);el.textContent=Math.max(0,Math.min(20,+el.textContent+ +b.dataset.s));calc()}));calc()}
+  const ss=$('#ss');if(ss){ss.addEventListener('click',()=>{S.name=$('#sn').value.trim().slice(0,30);S.cycle=Math.min(45,Math.max(18,+$('#sc').value||28));S.len=Math.min(14,Math.max(1,+$('#sl').value||5));save();toast('Settings saved')});
+    $('#del').addEventListener('click',()=>{$('#cf').innerHTML='<div class="alert"><strong>Delete everything?</strong> This removes your whole log from this device and can\'t be undone.<div class="row"><button class="btn" id="yes">Yes, delete</button><button class="btn line" id="no">Cancel</button></div></div>';
+      $('#yes').addEventListener('click',()=>{S={setup:false,name:'',cycle:28,len:5,lastStart:'',log:{}};try{localStorage.removeItem(KEY)}catch(e){}view='home';render()});$('#no').addEventListener('click',()=>$('#cf').innerHTML='')})}
+}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/cycle/sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
