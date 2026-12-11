@@ -78,6 +78,23 @@ input,textarea,select{font:16px Manrope,sans-serif;width:100%;padding:12px 14px;
 .hero-on{background:linear-gradient(160deg,#C8102E,#7a0819);color:#fff;margin:-4px -20px 0;padding:28px 24px 30px;border-radius:0 0 32px 32px}
 .hero-on p{color:#ffd3da}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
+.phase{margin:14px 0}.phase .pb{display:flex;height:12px;border-radius:999px;overflow:hidden;position:relative;margin:10px 0 6px}
+.phase .pb i{display:block;height:100%}.phase .pb .mk{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px}
+.phase .pl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mute)}
+.phase h3{font-size:20px}.phase .tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.d.ov{position:relative}.d.ov::after{content:"";position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:#7c3aed}
+.d.fw{background:#efe7ff;color:#1d070c}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.msg.a.err{background:#ffe3e8;color:#7a0819}
+.typing{align-self:flex-start;color:var(--mute);font-size:14px;padding:4px 6px}
+.compose{position:sticky;bottom:96px;display:flex;gap:8px;background:var(--bg);padding:10px 0 4px;margin-top:10px}
+.compose textarea{flex:1;resize:none;min-height:48px;max-height:140px;border-radius:24px}
+.compose .btn{min-height:48px;padding:0 18px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:12px}.tog input{width:22px;height:22px;min-height:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -89,7 +106,7 @@ input,textarea,select{font:16px Manrope,sans-serif;width:100%;padding:12px 14px;
     <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>Today</button>
     <button data-v="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendar</button>
     <button data-v="log" class="plus" aria-label="Log a day"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></span></button>
-    <button data-v="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Insights</button>
+    <button data-v="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v10H10l-5 4z"/><path d="M9 9h6M9 12h4"/></svg>Ask</button>
     <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>More</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -133,6 +150,19 @@ function model(){
   const padsHeavy=heavy.length?Math.round(heavy.reduce((a,b)=>a+b)/heavy.length):0;
   return{p,cyc,cycle,len,start,next,day,padsHeavy};
 }
+const PH={
+  period:{n:'Period',c:'#C8102E',t:'Your womb lining is shedding. Energy can be lower and cramps are common. Change pads often on heavy days, rest, and eat iron-rich food.'},
+  follicular:{n:'Follicular phase',c:'#e8889a',t:'Your body is preparing an egg and rebuilding the womb lining. Many people feel their energy and mood lift.'},
+  ovulation:{n:'Ovulation window (estimate)',c:'#7c3aed',t:'An egg is likely to be released around now. Some people notice clear, stretchy discharge or a slight one-sided twinge. This is when pregnancy is most likely.'},
+  luteal:{n:'Luteal phase',c:'#b4536a',t:'Progesterone rises after ovulation. Near the end you may notice bloating, tender breasts, cravings or low mood (PMS). Pack your pads for the next period.'},
+  late:{n:'Period may be late',c:'#7d6166',t:'Your period is later than your usual cycle. Stress, illness, travel, PCOS or pregnancy can all delay a period. If it is very late or you are worried, see a nurse or doctor.'}};
+function phase(m){
+  if(!m.day||m.day<1)return null;
+  const C=m.cycle,L=Math.min(m.len,C-1),ov=Math.max(L+2,C-14),d=m.day;
+  const tl=S.log[today()];
+  let k=d>C?'late':(tl&&tl.flow>0)||d<=L?'period':d<ov-1?'follicular':d<=ov+1?'ovulation':'luteal';
+  return{k,d,C,L,ov};
+}
 function flags(){
   const m=model(),f=[];const last=m.p[m.p.length-1];if(!last)return f;
   const v=last.days.map(d=>S.log[d]);
@@ -145,6 +175,7 @@ function flags(){
 }
 
 let view='home',editDay=today(),month=new Date();month.setDate(1);
+let chat=[],busy=false,shareSum=false;
 const tabs=[...document.querySelectorAll('.tabs button')];
 tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='log')editDay=today();go(b.dataset.v)}));
 function go(v){view=v;tabs.forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));if(document.querySelector('.tabs button[aria-current]'))document.querySelector('.tabs button[aria-current]').setAttribute('aria-current','page');render();window.scrollTo(0,0)}
@@ -160,6 +191,7 @@ function ring(m){
   </svg>`;
 }
 
+function scrollChat(){const c=$('#chat');if(c)c.lastElementChild?.scrollIntoView({block:'end'})}
 function render(){
   const M=$('#main');
   if(!S.setup){M.innerHTML=onboard();wireOnboard();return}
@@ -171,7 +203,12 @@ function render(){
     h+=`<p class="sub" style="text-align:center;margin-top:4px">${S.name?'Hi '+esc(S.name)+'. ':''}${new Date().toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'})}</p>
     <div class="ring">${ring(m)}<div class="mid"><div class="sm">${m.day?'Cycle day':''}</div><div class="big">${m.day?((m.day-1)%m.cycle)+1:'–'}</div><div class="sm">${m.next?'Next period ~'+fmt(m.next):'Log a period to start'}</div></div></div>
     <div class="status"><h2>${title}</h2></div>
-    <div class="lbl">How is your flow today?</div>
+    ${(()=>{const ph=phase(m);if(!ph)return '';const P=PH[ph.k];const seg=(a,b,c)=>`<i style="width:${Math.max(0,(b-a+1)/ph.C*100)}%;background:${c}"></i>`;
+      return `<div class="card phase"><span class="tag" style="background:${P.c}">${ph.k==='late'?'Day '+ph.d:'Day '+ph.d+' of about '+ph.C}</span><h3>${P.n}</h3>
+      <div class="pb">${seg(1,ph.L,PH.period.c)}${seg(ph.L+1,ph.ov-2,PH.follicular.c)}${seg(ph.ov-1,ph.ov+1,PH.ovulation.c)}${seg(ph.ov+2,ph.C,PH.luteal.c)}<span class="mk" style="left:calc(${Math.min(ph.d,ph.C)/ph.C*100}% - 2px)"></span></div>
+      <div class="pl"><span>Period</span><span>Follicular</span><span>Ovulation</span><span>Luteal</span></div>
+      <p style="margin:10px 0 0">${P.t}</p><p class="note">Phases are estimates from your cycle length. Heavy flow, PCOS and stress can make cycles irregular. Don't use this to prevent pregnancy.</p></div>`})()}
+    <div class="lbl">How is your flow today? Tap one to log it.</div>
     <div class="chips" id="quick">${FLOW.map((f,i)=>`<button class="chip" data-f="${i}" aria-pressed="${(tl?tl.flow:-1)===i}">${f}</button>`).join('')}</div>
     <div class="row"><button class="btn line" data-go="log">Add pads, pain and more</button></div>`;
     const f=flags();
@@ -195,12 +232,13 @@ function render(){
   }
   if(view==='cal'){
     const y=month.getFullYear(),mo=month.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
-    const pred=new Set();if(m.next)for(let k=0;k<3;k++){const s=add(parse(m.next),k*m.cycle);for(let i=0;i<m.len;i++)pred.add(iso(add(s,i)))}
+    const pred=new Set(),ovs=new Set(),fw=new Set();if(m.next)for(let k=0;k<3;k++){const s=add(parse(m.next),k*m.cycle);for(let i=0;i<m.len;i++)pred.add(iso(add(s,i)))}
+    if(m.start)for(let k=0;k<4;k++){const s=add(parse(m.start),k*m.cycle),ov=Math.max(m.len+2,m.cycle-14);const od=add(s,ov-1);ovs.add(iso(od));for(let i=-2;i<=1;i++)if(i)fw.add(iso(add(od,i)))}
     let c='';for(let i=0;i<first;i++)c+='<div class="d x"></div>';
-    for(let d=1;d<=n;d++){const k=y+'-'+p2(mo+1)+'-'+p2(d),v=S.log[k],fl=v&&v.flow;c+=`<button class="d ${fl?'l'+fl:''} ${!fl&&pred.has(k)?'pr':''} ${k===t?'td':''}" data-day="${k}" aria-label="${fmt(k)}${fl?', '+FLOW[fl]:''}${!fl&&pred.has(k)?', predicted period':''}">${d}</button>`}
+    for(let d=1;d<=n;d++){const k=y+'-'+p2(mo+1)+'-'+p2(d),v=S.log[k],fl=v&&v.flow;c+=`<button class="d ${fl?'l'+fl:''} ${!fl&&pred.has(k)?'pr':''} ${!fl&&fw.has(k)?'fw':''} ${!fl&&ovs.has(k)?'ov fw':''} ${k===t?'td':''}" data-day="${k}" aria-label="${fmt(k)}${fl?', '+FLOW[fl]:''}${!fl&&pred.has(k)?', predicted period':''}">${d}</button>`}
     h+=`<div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px"><button class="chip" id="pm" aria-label="Previous month">‹</button><h2 style="font-size:22px">${month.toLocaleDateString('en-ZA',{month:'long',year:'numeric'})}</h2><button class="chip" id="nm" aria-label="Next month">›</button></div>
     <div class="cal">${['M','T','W','T','F','S','S'].map(x=>'<div class="h">'+x+'</div>').join('')}${c}</div>
-    <div class="legend"><span><i style="background:#ffd3da"></i>Light</span><span><i style="background:#ff8fa3"></i>Medium</span><span><i style="background:#e01a3a"></i>Heavy</span><span><i style="background:#7a0819"></i>Very heavy</span><span><i style="border:2px dashed #e01a3a"></i>Predicted</span></div>
+    <div class="legend"><span><i style="background:#ffd3da"></i>Light</span><span><i style="background:#ff8fa3"></i>Medium</span><span><i style="background:#e01a3a"></i>Heavy</span><span><i style="background:#7a0819"></i>Very heavy</span><span><i style="border:2px dashed #e01a3a"></i>Predicted period</span><span><i style="background:#efe7ff"></i>Ovulation window</span><span><i style="background:#7c3aed;width:8px;height:8px"></i>Likely ovulation</span></div>
     <p class="note">Tap any past day to log it. Predictions are estimates from your own history.</p>`;
   }
   if(view==='insights'){
@@ -215,8 +253,18 @@ function render(){
     const f=flags();h+=f.length?`<div class="alert"><strong>Signs to mention to a nurse or doctor</strong><ul>${f.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:'<div class="ok">Nothing in your recent log matches the common signs of very heavy bleeding.</div>';
     h+=`<button class="btn wide" id="cp">Copy a summary for my doctor</button>`;
   }
+  if(view==='ask'){
+    const sugg=['Is my period too heavy?','Why do I get clots?','What can help with period pain?','Could heavy periods make me tired?','What is PCOS?','When should I see a doctor?'];
+    h+=`<h2 style="font-size:26px;margin:6px 0 4px">Ask Xaura</h2><p class="sub">Questions about your cycle, symptoms or heavy flow, answered in plain language. For learning, not diagnosis.</p>
+    <div class="chat" id="chat">${chat.length?'':'<div class="msg a">Hi! I can help with questions about your periods, heavy flow, symptoms and when to see a nurse or doctor. What would you like to know?</div>'}${chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}${m.err?' err':''}">${esc(m.content)}</div>`).join('')}${busy?'<div class="typing">Typing…</div>':''}</div>
+    ${chat.length?'':`<div class="sugg">${sugg.map(s=>`<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
+    <label class="tog"><input type="checkbox" id="share" ${shareSum?'checked':''}> Include my cycle summary in my questions</label>
+    <div class="compose"><label for="cq" class="sr" style="position:absolute;left:-9999px">Your question</label><textarea id="cq" rows="1" maxlength="1500" placeholder="Type your question"></textarea><button class="btn" id="send" ${busy?'disabled':''}>Send</button></div>
+    <p class="note">Very heavy bleeding with dizziness or fainting, or severe pain? Get help now: call 112 from a mobile or 10177 for an ambulance. Your questions are sent to an AI service to be answered and are not saved by Xaura. Don't share your name or ID number.</p>`;
+  }
   if(view==='more'){
     h+=`<h2 style="font-size:26px;margin:6px 0 8px">More</h2><div class="menu">
+    <button data-go="insights">Insights <small>Your averages and charts ›</small></button>
     <button data-go="check">Heavy-flow check <small>7 questions ›</small></button>
     <button data-go="plan">Pad planner <small>How many to buy ›</small></button>
     <a href="/#health">Health guides <small>PCOS, fibroids, anaemia ›</small></a>
@@ -281,6 +329,21 @@ function wire(){
     const dl=$('#dl');if(dl)dl.addEventListener('click',()=>{delete S.log[editDay];save();toast('Deleted');go('cal')});
   }
   document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.day>today()){toast('You can only log past days');return}editDay=b.dataset.day;go('log')}));
+  const cq=$('#cq');if(cq){
+    const send=async q=>{q=(q||'').trim();if(!q||busy)return;chat.push({role:'user',content:q});busy=true;render();scrollChat();
+      try{const m=model(),f=flags();const sum=shareSum?['Average cycle '+m.cycle+' days','average period '+m.len+' days','pads on a heavy day '+(m.padsHeavy||'not logged'),'periods logged '+m.p.length,...f].join('; '):'';
+        const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:chat.filter(x=>!x.err).map(({role,content})=>({role,content})),summary:sum})});
+        const d=await r.json().catch(()=>({}));
+        if(r.ok&&d.reply)chat.push({role:'assistant',content:d.reply});
+        else chat.push({role:'assistant',err:true,content:d.error==='rate_limited'?'You\'ve asked a lot of questions in a short time. Please wait a few minutes and try again.':d.error==='not_configured'?'The assistant isn\'t switched on yet. Please check back soon.':'Sorry, something went wrong. Please try again.'});
+      }catch(e){chat.push({role:'assistant',err:true,content:'You seem to be offline. Connect to the internet to ask a question.'})}
+      busy=false;render();scrollChat();};
+    $('#send').addEventListener('click',()=>send(cq.value));
+    cq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(cq.value)}});
+    cq.addEventListener('input',()=>{cq.style.height='auto';cq.style.height=Math.min(140,cq.scrollHeight)+'px'});
+    document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+    $('#share').addEventListener('change',e=>shareSum=e.target.checked);
+  }
   const pm=$('#pm');if(pm){pm.addEventListener('click',()=>{month.setMonth(month.getMonth()-1);render()});$('#nm').addEventListener('click',()=>{month.setMonth(month.getMonth()+1);render()})}
   const cp=$('#cp');if(cp)cp.addEventListener('click',()=>{const m=model(),f=flags(),last=m.p[m.p.length-1];
     const txt=['Xaura Cycle summary','Average cycle: '+m.cycle+' days','Average period: '+m.len+' days','Pads on a heavy day: '+(m.padsHeavy||'not logged'),'Last period: '+(last?fmt(last.start)+' to '+fmt(last.end):'not logged'),...(f.length?['Signs noted:',...f.map(x=>'- '+x)]:['No common signs of very heavy bleeding logged.'])].join('\n');
