@@ -1,7 +1,14 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true,
   "headers": [
-    { "source": "/cycle/sw.js", "headers": [{ "key": "Service-Worker-Allowed", "value": "/cycle/" }, { "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xaura Comfort</title>
+<meta name="description" content="Xaura Comfort makes sanitary pads for heavy menstrual flow, plus Xaura Cycle, a free period and heavy-flow tracker. Pretoria, South Africa.">
+<meta name="theme-color" content="#C8102E">
+<meta property="og:title" content="Xaura Comfort: pads made for heavy flow">
+<meta property="og:description" content="Longer, wider at the back and walled at the sides. Pre-order now and track your flow with Xaura Cycle.">
+<link rel="icon" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, expert; a feminine-care brand that speaks plainly about heavy flow.
+   IDEA: a night-time ritual: the brand lives where heavy flow is hardest, the night.
+   PICTURE: a crimson pack of Xaura under a crescent moon, layered night scene.
+   COLOUR and TYPE: crimson #C8102E dominant, white, deep wine-black #1d070c support, blush accent; Fraunces + Manrope.
+   LAYOUT: full-width bands, hero split, the Xaura Cycle app showcased mid-page. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140508);--ink:light-dark(#1d070c,#fbeef0);--mute:light-dark(#6b5559,#c9a9af);--red:#C8102E;--red2:light-dark(#a30d26,#ff5a73);--blush:light-dark(#fdecee,#2a0c12);--card:light-dark(#ffffff,#1e080d);--line:light-dark(#f0d4d9,#3a1720);--night:#1d070c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+a{color:inherit}p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ff9db0;outline-offset:2px}
+.lede{font-size:18px;color:var(--mute)}.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 22px Fraunces,serif;text-decoration:none;margin-right:auto}.logo span{color:var(--red2)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+.nav nav a:hover{color:var(--red2)}
+@media(max-width:760px){.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:16px}.nav nav a{flex:none}.nav .btn{min-height:40px;padding:0 16px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Xaura <span>Comfort</span></a>
+  <nav aria-label="Main">
+    <a href="#range">The range</a><a href="#cycle">Xaura Cycle</a><a href="#health">Your health</a><a href="#care">Care</a><a href="#story">Our story</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn" href="#preorder">Pre-order</a>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 10%,#3a0b16 0%,var(--night) 60%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(640px,82vh)}
+.hero h1{font-size:clamp(40px,6vw,68px);color:#fff}.hero h1 em{font-style:italic;color:#ff8fa3}
+.hero .lede{color:#f2cdd3;font-size:19px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}.hero .btn.ghost{color:#fff}
+.pills{display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.pills li{font-size:13px;font-weight:600;border:1px solid #ffffff33;border-radius:999px;padding:6px 12px;color:#f6dde1}
+.scene{width:100%;aspect-ratio:1/1;max-height:560px}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.scene{max-height:380px}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Heavy flow shouldn't stop your day. <em>Or your night.</em></h1>
+      <p class="lede">Xaura Comfort makes pads for women with heavy periods: longer, wider at the back and walled at the sides, so you can sit through a lecture, a full workday or eight hours of sleep without checking for leaks.</p>
+      <div class="cta"><a class="btn" href="#preorder">Pre-order your first pack</a><a class="btn ghost" href="/cycle">Open Xaura Cycle</a></div>
+      <ul class="pills"><li>Made for heavy flow</li><li>Being tested with women in Pretoria</li><li>Full materials list, always</li></ul>
+    </div>
+    <svg class="scene" viewBox="0 0 520 520" role="img" aria-label="A crimson pack of Xaura Comfort pads under a crescent moon">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a73" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a73" stop-opacity="0"/></radialGradient>
+        <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01a3a"/><stop offset="1" stop-color="#9a0b22"/></linearGradient>
+        <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a0819"/><stop offset="1" stop-color="#5a0613"/></linearGradient>
+        <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6f0"/><stop offset="1" stop-color="#ffd3da"/></linearGradient>
+        <circle id="st" r="1.6" fill="#fff"/>
+      </defs>
+      <circle cx="260" cy="230" r="230" fill="url(#glow)"/>
+      <g opacity=".85"><use href="#st" x="60" y="70"/><use href="#st" x="120" y="140"/><use href="#st" x="430" y="60"/><use href="#st" x="470" y="200"/><use href="#st" x="40" y="260"/><use href="#st" x="330" y="40"/><use href="#st" x="200" y="50"/><use href="#st" x="480" y="330"/><use href="#st" x="90" y="380"/></g>
+      <path d="M402 88a70 70 0 1 0 48 118 56 56 0 1 1-48-118z" fill="url(#moon)"/>
+      <ellipse cx="262" cy="452" rx="170" ry="22" fill="#000" opacity=".35"/>
+      <g class="float">
+        <path d="M150 150 L330 150 L380 120 L200 120 Z" fill="#ff4d69"/>
+        <path d="M330 150 L380 120 L380 410 L330 440 Z" fill="url(#side)"/>
+        <rect x="150" y="150" width="180" height="290" rx="6" fill="url(#front)"/>
+        <rect x="150" y="150" width="180" height="290" rx="6" fill="none" stroke="#ff8fa3" stroke-opacity=".5"/>
+        <text x="240" y="232" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="40" fill="#fff">Xaura</text>
+        <text x="240" y="258" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" letter-spacing="5" fill="#ffd3da">COMFORT</text>
+        <path d="M240 290c-14 18-22 30-22 42a22 22 0 0 0 44 0c0-12-8-24-22-42z" fill="#fff" opacity=".95"/>
+        <text x="240" y="398" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#fff">HEAVY FLOW · NIGHT</text>
+        <text x="240" y="420" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#ffd3da">12 pads</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.why{background:var(--blush)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.tile .n{font:700 40px Fraunces,serif;color:var(--red2);line-height:1}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="why band" id="why"><div class="wrap">
+  <h2>Standard pads were never made for heavy flow</h2>
+  <p class="lede">Most pads are one shape for everyone. When your flow is heavy, that shape fails in three places, and you end up doubling pads, waking at night or carrying spare clothes.</p>
+  <div class="grid3">
+    <div class="tile"><div class="n">Back</div><h3>Leaks when you sit or lie down</h3><p>Flow runs backwards when you sit for hours or sleep, past the end of a standard pad.</p></div>
+    <div class="tile"><div class="n">Sides</div><h3>Leaks when you move</h3><p>Flat edges let heavy flow escape sideways when you walk, turn or sleep on your side.</p></div>
+    <div class="tile"><div class="n">Core</div><h3>Full too fast</h3><p>A thin core built for an average day cannot keep up with your heaviest hours.</p></div>
+  </div>
+  <p class="small" style="margin-top:20px">About 1 in 3 women worldwide live with heavy menstrual bleeding at some point; in one study of women in low- and middle-income countries, almost half did (Lancet Global Health, 2023).</p>
+</div></section>
+
+<style>
+.range .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.prod{border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:var(--card)}
+.prod.main{background:var(--red);color:#fff;border-color:var(--red)}.prod.main .small{color:#ffd3da}
+.tag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px;background:var(--blush);color:var(--red2)}
+.prod.main .tag{background:#ffffff26;color:#fff}
+.price{font:700 44px Fraunces,serif;line-height:1}.price small{font:600 15px Manrope,sans-serif;opacity:.85;margin-left:6px}
+.prod ul{margin:0;padding-left:20px}.prod li{margin:4px 0}
+.prod .btn{margin-top:auto;align-self:flex-start}.prod.main .btn{background:#fff;color:var(--red);border-color:#fff}
+@media(max-width:820px){.range .grid2{grid-template-columns:1fr}}
+</style>
+<section class="range band" id="range"><div class="wrap">
+  <h2>The Xaura range</h2>
+  <p class="lede">Two ways to protect your heaviest days and nights. Both use our heavy-flow design: longer, wider at the back and walled at the sides.</p>
+  <div class="grid2">
+    <article class="prod main">
+      <span class="tag">Main product · launching 2028</span>
+      <h3>Xaura Heavy Flow disposable pads</h3>
+      <div class="price">R75 <small>for 12 pads · target price</small></div>
+      <ul><li>Super-absorbent gel core for your heaviest hours</li><li>Raised side barriers and an extra-wide back</li><li>Built for overnight and all-day sitting</li><li>Made in South Africa by a licensed manufacturer</li></ul>
+      <p class="small">Join the pre-order list and we'll message you first when packs are ready. Nothing is paid now.</p>
+      <a class="btn" data-wa="Hi Xaura Comfort! Please add me to the pre-order list for the Heavy Flow disposable 12-pack.">Join the pre-order list</a>
+    </article>
+    <article class="prod">
+      <span class="tag">Limited first batch · 2027</span>
+      <h3>Xaura reusable cloth pads</h3>
+      <div class="price">R250 <small>for a 3-pack</small></div>
+      <ul><li>Machine washable at 30–40 °C, made to last for years</li><li>Super-absorbent core and waterproof back</li><li>Snap-on wings that stay put while you sleep</li><li>Less waste: one pad can replace many disposables</li></ul>
+      <p class="small">Sewn in Pretoria in small batches. Testers can buy at a tester price after the trial.</p>
+      <a class="btn" data-wa="Hi Xaura Comfort! I'd like to order a cloth 3-pack (R250).">Ask about a 3-pack</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.cyc{background:var(--night);color:#fbeef0}
+.cyc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cyc .lede{color:#e2bcc3}
+.feat{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px}
+.feat li{display:flex;gap:14px;align-items:flex-start}.feat b{display:block;color:#fff;font-size:17px}.feat span{color:#d9b3ba;font-size:15px}
+.feat i{flex:none;width:36px;height:36px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;font-style:normal;color:#ff8fa3;font-weight:800}
+.phone{width:min(320px,80vw);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#0d0305;padding:12px;box-shadow:0 40px 90px #000a,inset 0 0 0 2px #ffffff1f}
+.screen{width:100%;height:100%;border-radius:34px;background:#fff;color:#1d070c;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:28px 18px 0}
+.screen .t{font:700 15px Fraunces,serif;align-self:flex-start}.screen .t span{color:var(--red)}
+.screen svg{width:78%;margin-top:14px}
+.screen h4{font:700 22px Fraunces,serif;margin:8px 0 2px}.screen p{font-size:12px;color:#7d6166;margin:0}
+.screen .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.screen .chips span{font-size:11px;font-weight:800;border:1.5px solid #f0d4d9;border-radius:999px;padding:6px 10px}.screen .chips .on{background:var(--red);border-color:var(--red);color:#fff}
+.screen .bar{margin-top:auto;width:calc(100% + 36px);display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #f0d4d9;font-size:10px;font-weight:800;color:#7d6166}.screen .bar .a{color:var(--red)}
+@media(max-width:820px){.cyc .wrap{grid-template-columns:1fr}}
+</style>
+<section class="cyc band" id="cycle"><div class="wrap">
+  <div>
+    <h2 style="color:#fff">Xaura Cycle: know your flow</h2>
+    <p class="lede">Our free period tracker, made for heavy flow. Use it in your browser, or add it to your phone's home screen like any other app.</p>
+    <ul class="feat">
+      <li><i>1</i><div><b>Log in seconds</b><span>Flow, pads used, leaks, clots, pain and how you feel.</span></div></li>
+      <li><i>2</i><div><b>See what's coming</b><span>A cycle ring, a colour-coded calendar and your next period, predicted from your own history.</span></div></li>
+      <li><i>3</i><div><b>Spot heavy bleeding early</b><span>A heavy-flow check and warning signs, with a summary you can copy for your doctor.</span></div></li>
+      <li><i>4</i><div><b>Plan your pads</b><span>Know how many pads to buy before your period starts.</span></div></li>
+    </ul>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/cycle" style="background:#fff;color:var(--red);border-color:#fff">Open Xaura Cycle</a><a class="btn ghost" href="/cycle" style="color:#fff">Add it to your phone</a></div>
+    <p class="small" style="color:#c9a9af;margin-top:16px">Private by design: your log is saved only on your device. Xaura never sees it. For tracking and learning, not diagnosis.</p>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="screen">
+    <div class="t">Xaura <span>Cycle</span></div>
+    <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" fill="none" stroke="#f8f0f2" stroke-width="22"/><circle cx="150" cy="150" r="120" fill="none" stroke="#ffb3c0" stroke-width="22" stroke-dasharray="135 754" transform="rotate(-90 150 150)" stroke-linecap="round"/><circle cx="150" cy="150" r="120" fill="none" stroke="#C8102E" stroke-width="22" stroke-dasharray="565 754" transform="rotate(-90 150 150)" stroke-linecap="round"/><circle cx="30" cy="150" r="15" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="150" y="140" text-anchor="middle" font-size="16" fill="#7d6166" font-family="Manrope,sans-serif">Cycle day</text><text x="150" y="190" text-anchor="middle" font-size="58" fill="#C8102E" font-family="Fraunces,serif" font-weight="700">21</text></svg>
+    <h4>7 days to go</h4><p>Next period around 18 Mar</p>
+    <div class="chips"><span>Light</span><span>Medium</span><span class="on">Heavy</span><span>Very heavy</span></div>
+    <div class="bar"><span class="a">Today</span><span>Calendar</span><span>Log</span><span>Insights</span><span>More</span></div>
+  </div></div>
+</div></section>
+
+<style>
+.health{background:var(--bg)}
+.acc{margin-top:24px;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 22px}
+summary{cursor:pointer;font:700 19px Fraunces,serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red2);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details ul{margin:0 0 16px;padding-left:20px}details li{margin:5px 0}
+.urgent{background:var(--red);color:#fff;border-radius:20px;padding:20px 24px;margin-top:22px}
+</style>
+<section class="health band" id="health"><div class="wrap">
+  <h2>Your health: plain-language guides</h2>
+  <p class="lede">Heavy periods are common, but they are not something you just have to live with. These guides explain what can cause heavy bleeding and when to get help.</p>
+  <div class="acc">
+    <details open><summary>Is my period too heavy?</summary><ul>
+      <li>You change your pad every 1 to 2 hours, or need to use two at once.</li>
+      <li>You pass blood clots bigger than about 2.5 cm (a R5 coin).</li>
+      <li>You bleed through to your clothes or bedding.</li>
+      <li>Your period lasts more than 7 days.</li>
+      <li>You feel tired, dizzy or short of breath, which can be signs of anaemia.</li>
+    </ul><p>If any of these sound like you, it's worth seeing a nurse or doctor. Use the heavy-flow check in <a href="/cycle">Xaura Cycle</a> to keep a record you can show them.</p></details>
+    <details><summary>Polycystic ovary syndrome (PCOS)</summary><p>A common hormone condition. It can cause irregular or missed periods, sometimes followed by heavy ones, as well as acne, extra hair growth and weight changes. Many women with PCOS don't know they have it. A doctor can diagnose it, and it can be managed with lifestyle changes and treatment.</p></details>
+    <details><summary>Endometriosis</summary><p>Tissue similar to the lining of the womb grows outside it, causing painful periods, pain during sex or bowel movements, and sometimes heavy bleeding. It affects about 1 in 10 women of reproductive age, and diagnosis often takes years. Period pain that stops you living your life is not normal: tell a doctor.</p></details>
+    <details><summary>Fibroids</summary><p>Non-cancerous growths in or around the womb. They are common and often cause heavy or long periods, pressure in the tummy and needing to urinate often. Many women with fibroids have no symptoms; treatment depends on size and symptoms.</p></details>
+    <details><summary>Anaemia and iron</summary><p>Losing a lot of blood every month can lower your iron, making you tired, pale, short of breath or dizzy. A simple blood test checks this. Iron-rich foods help: beef, liver, beans, lentils, morogo and other dark leafy greens, eaten with vitamin C (oranges, tomatoes) to absorb more.</p></details>
+  </div>
+  <div class="urgent"><strong>Get help now</strong> if you are bleeding very heavily and feel faint or dizzy, have severe pain, or soak a pad every hour for several hours. Go to your nearest clinic or emergency unit, or call 112 from a mobile in South Africa.</div>
+  <p class="small" style="margin-top:14px">Sources: WHO fact sheets on PCOS and endometriosis; NHS guidance on heavy periods and fibroids. This information is for learning only and doesn't replace a nurse or doctor.</p>
+</div></section>
+
+<style>
+.care{background:var(--blush)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px;counter-reset:s}
+.step{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:700 18px Fraunces,serif;margin-bottom:12px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="care band" id="care"><div class="wrap">
+  <h2>Caring for your cloth pads</h2>
+  <p class="lede">Every Xaura cloth pad is machine washable. Treat it well and it will protect you for years.</p>
+  <div class="steps">
+    <div class="step"><h3>Rinse cold</h3><p>Rinse in cold water straight after use. Hot water sets stains.</p></div>
+    <div class="step"><h3>Wash</h3><p>Machine wash at 30–40 °C with normal detergent, or hand-wash with bar soap.</p></div>
+    <div class="step"><h3>Skip softener</h3><p>No fabric softener (it stops absorbing) and no bleach (it damages the waterproof layer).</p></div>
+    <div class="step"><h3>Line-dry</h3><p>Dry on a line, in the sun if you can. No hot tumble-drying.</p></div>
+  </div>
+</div></section>
+
+<style>
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.give{background:var(--red);color:#fff;border-radius:26px;padding:30px}
+.give h3{color:#fff}.give .small{color:#ffd3da}
+@media(max-width:820px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="story band" id="story"><div class="wrap">
+  <div>
+    <h2>Why I started Xaura</h2>
+    <p>I'm Angela Hope Ramaboea, a Computer Science student at the University of Pretoria and a Mastercard Foundation Scholar. I live with heavy periods myself. I know what it's like to sit through a lecture worrying about the back of my clothes, and to wake up at night to change.</p>
+    <p>No pad on the shelf was designed for that, so I started designing one. Xaura Comfort is selected for the Mastercard Foundation Scholars Entrepreneurship Fund 2026, and in 2027 we're testing our pads with women in Pretoria before we launch.</p>
+    <p>I also built Xaura Cycle, our free tracker, because understanding your own flow is the first step to getting the right help.</p>
+  </div>
+  <div class="give">
+    <h3>Every pack gives back</h3>
+    <p>Part of every pack sold goes into our Give Fund. When it's full, we donate pads to women and girls who can't afford them, starting in Pretoria.</p>
+    <p class="small">Donations start once sales begin. We'll share every donation here.</p>
+  </div>
+</div></section>
+
+<style>
+.pre{background:var(--night);color:#fff}
+.pre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.pre .lede{color:#e2bcc3}
+.card2{background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:26px}
+@media(max-width:820px){.pre .wrap{grid-template-columns:1fr}}
+</style>
+<section class="pre band" id="preorder"><div class="wrap">
+  <div>
+    <h2 style="color:#fff">Be first in line</h2>
+    <p class="lede">Join the pre-order list for the disposable 12-pack, ask about cloth 3-packs, or become one of our 30 testers in Pretoria. Everything happens on WhatsApp. Nothing is paid until your pads are ready.</p>
+  </div>
+  <div class="card2">
+    <div class="row" style="margin-top:0">
+      <a class="btn" style="background:#fff;color:var(--red);border-color:#fff" data-wa="Hi Xaura Comfort! Please add me to the pre-order list.">Join the pre-order list</a>
+      <a class="btn ghost" style="color:#fff" data-wa="Hi Xaura Comfort! I have heavy periods and I'd like to be one of your 30 testers in Pretoria.">Become a tester</a>
+    </div>
+    <p class="small" style="color:#e2bcc3;margin-top:16px">WhatsApp: <strong>+27 64 552 5039</strong> · Email: ramaboeaangela@gmail.com</p>
+  </div>
+</div></section>
+
+<style>.faq details{background:var(--card)}</style>
+<section class="faq band" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="acc">
+    <details><summary>When can I buy Xaura pads?</summary><p>Cloth 3-packs are available in a small first batch during 2027. The disposable 12-pack launches in 2028, after testing. Join the pre-order list to hear first.</p></details>
+    <details><summary>Why can't I see the full pad design?</summary><p>Our design is being registered to protect it. We'll show every detail at launch.</p></details>
+    <details><summary>What are the pads made of?</summary><p>The cloth pad: a soft cotton or bamboo top, a super-absorbent core, a waterproof PUL back, elastic side walls and snap-on wings. The disposable pad: a soft top sheet, a fast-absorbing layer, a gel core, side barriers and a breathable back. We publish the full list for every product.</p></details>
+    <details><summary>Where does my Xaura Cycle data go?</summary><p>Nowhere. It's saved only in your browser on your device. Clearing your browser data or switching phones removes it, so use "Copy a summary for my doctor" to keep a record.</p></details>
+    <details><summary>Do you deliver?</summary><p>Yes: free delivery on the University of Pretoria campus, and courier elsewhere in South Africa.</p></details>
+  </div>
+</div></section>
+
+<style>
+footer{background:#120408;color:#c9a9af;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:20px}
+</style>
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="#top">Xaura <span>Comfort</span></a><p style="margin-top:10px">Pads made for heavy flow. Pretoria, South Africa.</p></div>
+  <div><p>Health information is for learning only and doesn't replace a nurse or doctor.<br>© <span id="yr">2026</span> Xaura Comfort</p></div>
+</div></footer>
+
+<script>
+{
+const WA='27645525039';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
